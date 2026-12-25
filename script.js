@@ -36,6 +36,7 @@ function applySiteConfig() {
   document.querySelectorAll("[data-booking]").forEach((el) => el.setAttribute("href", cfg.bookingUrl));
   document.querySelectorAll("[data-phone]").forEach((el) => el.setAttribute("href", cfg.phoneHref));
   document.querySelectorAll("[data-maps]").forEach((el) => el.setAttribute("href", cfg.mapsUrl));
+  document.querySelectorAll("[data-reviews]").forEach((el) => el.setAttribute("href", cfg.reviewsUrl || cfg.mapsUrl));
   document.querySelectorAll("[data-email]").forEach((el) => el.setAttribute("href", `mailto:${cfg.contactEmail}`));
 
   const servicesGrid = document.getElementById("servicesGrid");
@@ -218,8 +219,14 @@ function initCookieAndPrivacy() {
   const privacyModal = document.getElementById("privacyModal");
   const closePrivacyBtn = document.getElementById("closePrivacyModal");
   const changeFromModalBtn = document.getElementById("changeConsentFromModal");
+  const consentBox = document.querySelector(".consent-status-box");
+  const showBanner = Boolean(window.SITE_CONFIG && window.SITE_CONFIG.showCookieBanner);
 
-  if (banner && !window.getCookieConsent()) {
+  if (!showBanner) {
+    if (banner) banner.hidden = true;
+    if (openSettingsBtn) openSettingsBtn.style.display = "none";
+    if (consentBox) consentBox.style.display = "none";
+  } else if (banner && !window.getCookieConsent()) {
     banner.hidden = false;
   }
 
