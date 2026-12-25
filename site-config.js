@@ -6,6 +6,8 @@ window.SITE_CONFIG = {
   legalExtra: "Via Fabio Massimo 39, 00192 Roma (RM)",
   contactEmail: "mariadelgiudice191@gmail.com",
   hostingProvider: "GitHub Pages / Netlify",
+  // Imposta true solo se aggiungi cookie opzionali/tracker (es. Google Analytics, Meta Pixel, iframe esterni)
+  showCookieBanner: false,
   logoFirst: "MAGISCH",
   logoAccent: "ESTETICA",
   phoneDisplay: "06 3241856",
@@ -14,6 +16,7 @@ window.SITE_CONFIG = {
   address: "Via Fabio Massimo 39, 00192 Roma (Prati)",
   addressNote: "Nel cuore del quartiere Prati, a pochi minuti dalla Metro A Lepanto e Ottaviano.",
   mapsUrl: "https://maps.google.com/?q=Via+Fabio+Massimo+39,+00192+Roma",
+  reviewsUrl: "https://maps.google.com/?q=Magisch+Estetica+Via+Fabio+Massimo+39+Roma",
   ratingText: "★ 5.0 sulle piattaforme di prenotazione • Oltre 45 anni di esperienza",
   services: [
     {
